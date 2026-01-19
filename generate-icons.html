@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Extension Icons</title>
+</head>
+<body>
+  <h1>Click the button to generate and download icons</h1>
+  <button id="generate">Generate Icons</button>
+  <script>
+    document.getElementById('generate').addEventListener('click', () => {
+      const sizes = [16, 48, 128];
+
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Draw background circle
+        ctx.fillStyle = '#1d9bf0';
+        ctx.beginPath();
+        ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw "no video" icon
+        ctx.strokeStyle = 'white';
+        ctx.fillStyle = 'white';
+        ctx.lineWidth = size * 0.08;
+        ctx.lineCap = 'round';
+
+        // Video rectangle
+        const rectX = size * 0.15;
+        const rectY = size * 0.25;
+        const rectW = size * 0.5;
+        const rectH = size * 0.5;
+
+        ctx.strokeRect(rectX, rectY, rectW, rectH);
+
+        // Play triangle part (video icon indicator)
+        const triSize = size * 0.12;
+        ctx.beginPath();
+        ctx.moveTo(size * 0.75, size * 0.35);
+        ctx.lineTo(size * 0.85, size * 0.5);
+        ctx.lineTo(size * 0.75, size * 0.65);
+        ctx.closePath();
+        ctx.fill();
+
+        // Diagonal line (slash through)
+        ctx.strokeStyle = '#ff4444';
+        ctx.lineWidth = size * 0.1;
+        ctx.beginPath();
+        ctx.moveTo(size * 0.2, size * 0.8);
+        ctx.lineTo(size * 0.8, size * 0.2);
+        ctx.stroke();
+
+        // Download
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      alert('Icons downloaded! Move them to the icons/ folder.');
+    });
+  </script>
+</body>
+</html>
